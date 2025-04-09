@@ -1,59 +1,124 @@
-# ToDoApp
+# 📝 toDoApp - Aplicación Web SPA de Gestión de Tareas
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.5.
+**toDoApp** es una aplicación web tipo SPA (Single Page Application) desarrollada con Angular y diseñada para gestionar tareas personales. Ofrece autenticación segura, una interfaz responsiva y funcionalidades completas para el manejo de tareas.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Características
 
-```bash
-ng serve
-```
+- **Login seguro** con autenticación JWT.
+- **Gestión de tareas**: crear, marcar como realizadas y eliminar.
+- **Interfaz moderna y responsiva** con Bootstrap 5 y Font Awesome.
+- **Protección de rutas** con guards para usuarios autenticados.
+- **Integración con Backend** RESTful para autenticación y persistencia.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🛠️ Tecnologías Usadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular CLI**
+- **TypeScript**
+- **Bootstrap 5**
+- **Font Awesome**
+- **Angular Forms**
+- **JWT (JSON Web Tokens)**
+- **Servicios REST (API-Auth & API-CRUD)**
+- **MongoDB (en backend)**
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 📁 Estructura del Proyecto
 
 ```bash
-ng test
+src/
+├── app/
+│   ├── components/
+│   │   ├── login/
+│   │   ├── navbar/
+│   │   └── tasks/
+│   ├── models/
+│   │   └── task.model.ts
+│   ├── services/
+│   │   ├── user.service.ts
+│   │   └── task.service.ts
+│   ├── interceptors/
+│   │   └── auth.interceptor.ts
+│   ├── guards/
+│   │   └── auth.guard.ts
+│   ├── app-routing.module.ts
+│   └── app.module.ts
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 🔐 Autenticación y Seguridad
 
-```bash
-ng e2e
-```
+- **Login Component**: permite autenticarse con email y contraseña.
+- **JWT**: al autenticarse correctamente, se obtiene un token que se guarda en `sessionStorage`.
+- **AuthInterceptor**: inserta automáticamente el token en las cabeceras de todas las peticiones HTTP.
+- **AuthGuard**: protege las rutas, asegurando que solo usuarios autenticados accedan al área de gestión de tareas.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## 📦 Instalación
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://bitbucket.org/tu_usuario/to-do-app.git
+   cd to-do-app
+   ```
+
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Instalar Bootstrap y Font Awesome**
+   ```bash
+   ng add @ng-bootstrap/ng-bootstrap
+   npm install --save font-awesome angular-font-awesome
+   ```
+
+4. **Levantar la app**
+   ```bash
+   ng serve
+   ```
+
+---
+
+## ⚙️ Requisitos Previos
+
+- Node.js
+- Angular CLI
+- Backend funcionando (API Auth en puerto 4100 y API CRUD en 4000)
+- MongoDB activo
+
+---
+
+## 🧪 Pruebas
+
+La app se puede probar accediendo a:
+
+- `http://localhost:4200/login` → formulario de login
+- `http://localhost:4200` → gestión de tareas (si el usuario está autenticado)
+
+---
+
+
+## Versionado 📌
+
+Usamos [SemVer](http://semver.org/) para el versionado. Para todas las versiones disponibles, mira los [tags en este repositorio](https://https://bitbucket.org/amador_rivas/to-do-app/commits/).
+
+En este respositorio se pueden encontrar la evolución del proyecto desde la estructura básica, hasta una aplicación toDoApp completa.
+
+tag     | Descripción
+------- | ------------------------------------------
+v1.0.0  | Proyecto por defecto.
+v1.1.0  | Estructura básica de proyecto.
+v2.0.0  | Aplicación toDo App completada.
+
+---
+
+## 🤝 Autoría
+
+Aplicación desarrollada en el marco de la asignatura **Diseño e Implementación de Sistemas Distribuidos**.
