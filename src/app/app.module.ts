@@ -4,9 +4,15 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http'; 
+
 import { LoginComponent } from './components/login/login.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { TasksComponent } from './components/tasks/tasks.component';
+
+import { AuthInterceptor } from './interceptors/auth.interceptor'; 
+
 
 @NgModule({
   declarations: [
@@ -21,7 +27,13 @@ import { TasksComponent } from './components/tasks/tasks.component';
     NgbModule
   ],
   providers: [
-    provideClientHydration(withEventReplay())
+    provideClientHydration(withEventReplay()),
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+      } 
+     
   ],
   bootstrap: [AppComponent]
 })
