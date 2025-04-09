@@ -121,4 +121,4 @@ v2.0.0  | Aplicación toDo App completada.
 
 ## 🤝 Autoría
 
-Aplicación desarrollada en el marco de la asignatura **Diseño e Implementación de Sistemas Distribuidos**.
+Aplicación desarrollada en el marco de la asignatura **Sistemas Distribuidos**.
